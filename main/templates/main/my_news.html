@@ -1,0 +1,15 @@
+<h2>Мои новости</h2>
+<a href="{% url 'home' %}">Назад</a>
+{% if news %}
+    {% for el in news %}<hr>
+        {{ el.author }}:<br>
+        {{ el.anons }}<br>
+        <a href="{% url 'detail' el.id %}">Читать детальнее</a>
+        <form method="post" action="{% url 'my_news_like' el.id %}">
+            {% csrf_token %}
+            <button type="submit">❤️ {{ el.likes.count }}</button>
+        </form>
+    {% endfor %}
+{% else %}
+    <h3>Пока нету новостей</h3>
+{% endif %}

@@ -1,0 +1,6 @@
+<h1>изменение</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ update.as_p}}
+    <button type="submit">Изменить</button>
+</form>

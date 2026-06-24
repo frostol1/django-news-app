@@ -1,0 +1,6 @@
+<h2>Создания коментария:</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Оправить</button>
+</form>

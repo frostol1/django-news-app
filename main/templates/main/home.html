@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Главная</title>
+</head>
+<body>
+<h2>Главная страница</h2>
+{% if messages %}
+    {% for message in messages %}
+        <p class="{{ message.tags}}">{{message}}</p>
+    {% endfor %}
+{% endif %}
+{% if user.is_authenticated %}
+    {{ user }}<br>
+    <form method="post" action="exits/">
+        {% csrf_token %}
+        <button type="submit">Выйти</button><br><br>
+    </form>
+    <a href="{% url 'add_news'%}">Добавить</a><br>
+    <a href="{% url 'my_news'%}">Мои новости</a>
+{% else %}
+    Гость<br><br>
+    <a href="{% url 'register' %}">Зарегистрироватся</a><br>
+    <a href="{% url 'login' %}">Войти</a><br><br>
+{% endif %}
+
+{% if page_obj %}
+    {% for el in page_obj %}<hr>
+        {{ el.author }}:<br>
+        {% if el.media %}
+            <img src="{{ el.media.url }}" alt="{{ el.Name }}" style="max-width: 200px; height: auto;"><br>
+        {% endif %}
+        {{ el.anons }}<br>
+        <form method="post" action="{% url 'like' el.id %}">
+            {% csrf_token %}
+            <button type="submit">❤️ {{ el.likes.count }}</button>
+        </form>
+        <a href="{% url 'detail' el.id %}">Читать детальнее</a>
+    {% endfor %}
+    {% for pag in page_obj.paginator.page_range %}<br>
+        <a href="/?page={{pag}}">{{pag}}</a>
+    {% endfor %}
+{% else %}
+    <h3>Пока нету новостей</h3>
+{% endif %}
+</body>
+</html>

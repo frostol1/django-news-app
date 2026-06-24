@@ -1,0 +1,29 @@
+{{ detail.author }}:<br>
+{{ detail.date }}<br><br>
+{% if detail.media %}
+    <img src="{{ detail.media.url }}" alt="{{ detail.Name }}" style="max-width: 100%; height: 250px;"><br>
+{% endif %}
+{{ detail.anons }}<hr>
+{{ detail.full_text}}<br>
+{% if detail.author == request.user %}
+    <a href="{% url 'update' detail.id %}">Редактировать</a><br>
+    <a href="{% url 'delete' detail.id %}">Удалить</a>
+{% endif %}
+<a href="{% url 'add_comment' detail.id %}">Добавить коментарий</a>
+<h3>Коментарии</h3>
+    {% for com in comments %}
+        <hr>
+        <h4><b>{{ com.author }}</b>: {{ com.text }}</h4>
+        <form method="post" action="{% url 'like_comment' com.id %}">
+            {% csrf_token %}
+            <button type="submit">❤️ {{ com.like_comment.count }}</button>
+        </form>
+        {% for rep in replay %}
+            {% if rep.comment_comments == com %}
+                <p><b>{{ rep.author_comments }}</b>: {{ rep.text_comments }}</p>
+            {% endif %}
+        {% endfor %}
+        <a href="{% url 'add_comments' com.id %}">Ответить</a>
+    {% empty%}
+        <p>Пока нету коментариев</p>
+    {% endfor %}
